@@ -1,0 +1,40 @@
+{
+  "parameters": [
+    "source_flow",
+    "source_pressure",
+    "source_temperature",
+    "sink_pressure",
+    "cop",
+    "power",
+    "coupling",
+    "floor_1_flow",
+    "floor_1_capacity",
+    "floor_1_loss_coefficient",
+    "floor_1_emitter_conductance",
+    "floor_1_water_cp",
+    "floor_1_outdoors",
+    "floor_1_gains",
+    "floor_2_flow",
+    "floor_2_capacity",
+    "floor_2_loss_coefficient",
+    "floor_2_emitter_conductance",
+    "floor_2_water_cp",
+    "floor_2_outdoors",
+    "floor_2_gains",
+    "floor_3_flow",
+    "floor_3_capacity",
+    "floor_3_loss_coefficient",
+    "floor_3_emitter_conductance",
+    "floor_3_water_cp",
+    "floor_3_outdoors",
+    "floor_3_gains"
+  ],
+  "initial_values": [
+    "floor_1_initial",
+    "floor_2_initial",
+    "floor_3_initial"
+  ],
+  "replacements": {
+    "source_temperature": "heat_pump.source_inlet.enthalpy"
+  }
+}

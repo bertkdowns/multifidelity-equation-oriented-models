@@ -1,0 +1,226 @@
+{
+  "id": "building_thermal_zone",
+  "description": "One effective building thermal mass with a water emitter and outdoor loss; no water storage.",
+  "domains": {
+    "time": {
+      "kind": "time"
+    }
+  },
+  "structs": {
+    "inlet": {
+      "direction": "input",
+      "variables": {
+        "flow": {
+          "unit": "kg/s",
+          "dimensions": [
+            "time"
+          ],
+          "default": 1
+        },
+        "pressure": {
+          "unit": "Pa",
+          "dimensions": [
+            "time"
+          ],
+          "default": 200000
+        },
+        "enthalpy": {
+          "unit": "J/kg",
+          "dimensions": [
+            "time"
+          ],
+          "default": 150000
+        }
+      }
+    },
+    "outlet": {
+      "direction": "output",
+      "variables": {
+        "flow": {
+          "unit": "kg/s",
+          "dimensions": [
+            "time"
+          ],
+          "default": 1
+        },
+        "pressure": {
+          "unit": "Pa",
+          "dimensions": [
+            "time"
+          ],
+          "default": 200000
+        },
+        "enthalpy": {
+          "unit": "J/kg",
+          "dimensions": [
+            "time"
+          ],
+          "default": 130000
+        }
+      }
+    },
+    "boundary": {
+      "direction": "input",
+      "variables": {
+        "supply_temperature": {
+          "unit": "K",
+          "dimensions": [
+            "time"
+          ],
+          "default": 313.15
+        },
+        "outdoor_temperature": {
+          "unit": "K",
+          "dimensions": [
+            "time"
+          ],
+          "default": 278.15
+        },
+        "gains": {
+          "unit": "W",
+          "dimensions": [
+            "time"
+          ],
+          "default": 0
+        },
+        "interzone_heat": {
+          "unit": "W",
+          "dimensions": [
+            "time"
+          ],
+          "default": 0
+        }
+      }
+    },
+    "parameters": {
+      "direction": "input",
+      "variables": {
+        "capacity": {
+          "unit": "J/K",
+          "dimensions": [
+            "time"
+          ],
+          "default": 30000000.0
+        },
+        "loss_coefficient": {
+          "unit": "W/K",
+          "dimensions": [
+            "time"
+          ],
+          "default": 400
+        },
+        "emitter_conductance": {
+          "unit": "W/K",
+          "dimensions": [
+            "time"
+          ],
+          "default": 800
+        },
+        "water_cp": {
+          "unit": "J/kg/K",
+          "dimensions": [
+            "time"
+          ],
+          "default": 4180
+        }
+      }
+    },
+    "thermal": {
+      "direction": "output",
+      "variables": {
+        "temperature": {
+          "unit": "K",
+          "dimensions": [
+            "time"
+          ],
+          "default": 293.15
+        },
+        "temperature_rate": {
+          "unit": "K/s",
+          "dimensions": [
+            "time"
+          ],
+          "default": 0
+        },
+        "heating": {
+          "unit": "W",
+          "dimensions": [
+            "time"
+          ],
+          "default": 6000
+        },
+        "loss": {
+          "unit": "W",
+          "dimensions": [
+            "time"
+          ],
+          "default": 6000
+        }
+      }
+    }
+  },
+  "formulations": {
+    "rc": {
+      "constraints": {
+        "emitter": {
+          "lhs": "thermal.heating[t]",
+          "rhs": "parameters.emitter_conductance[t] * (boundary.supply_temperature[t] - thermal.heating[t] / (2 * inlet.flow[t] * parameters.water_cp[t]) - thermal.temperature[t])",
+          "determines": "thermal.heating[t]",
+          "for_each": {
+            "t": "time"
+          }
+        },
+        "loss": {
+          "lhs": "thermal.loss[t]",
+          "rhs": "parameters.loss_coefficient[t] * (thermal.temperature[t] - boundary.outdoor_temperature[t])",
+          "determines": "thermal.loss[t]",
+          "for_each": {
+            "t": "time"
+          }
+        },
+        "energy": {
+          "lhs": "thermal.temperature_rate[t]",
+          "rhs": "(thermal.heating[t] - thermal.loss[t] + boundary.gains[t] + boundary.interzone_heat[t]) / parameters.capacity[t]",
+          "determines": "thermal.temperature_rate[t]",
+          "for_each": {
+            "t": "time"
+          }
+        },
+        "emitter_duty": {
+          "lhs": "emitter.parameters.heat_duty[t]",
+          "rhs": "-thermal.heating[t]",
+          "determines": "emitter.parameters.heat_duty[t]",
+          "for_each": {
+            "t": "time"
+          }
+        }
+      },
+      "derivatives": {
+        "temperature": {
+          "state": "thermal.temperature",
+          "rate": "thermal.temperature_rate",
+          "with_respect_to": "time",
+          "determines": "thermal.temperature"
+        }
+      },
+      "blocks": {
+        "emitter": {
+          "block": "thermal_conditioner",
+          "domain_bindings": {
+            "time": "time"
+          }
+        }
+      },
+      "connections": {
+        "supply": {
+          "from": "inlet",
+          "to": "emitter.inlet"
+        },
+        "return": {
+          "from": "emitter.outlet",
+          "to": "outlet"
+        }
+      }
+    }
+  }
+}

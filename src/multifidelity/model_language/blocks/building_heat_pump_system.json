@@ -1,0 +1,282 @@
+{
+  "id": "building_heat_pump_system",
+  "description": "Water-to-water heat pump with interchangeable lumped or three-floor RC building models, parallel emitters and mixed return.",
+  "domains": {
+    "time": {
+      "kind": "time"
+    }
+  },
+  "structs": {
+    "parameters": {
+      "direction": "input",
+      "variables": {
+        "interfloor_conductance": {
+          "unit": "W/K",
+          "dimensions": [
+            "time"
+          ],
+          "default": 100
+        }
+      }
+    }
+  },
+  "formulations": {
+    "lumped": {
+      "blocks": {
+        "heat_pump": {
+          "block": "heat_pump",
+          "block_arguments": {
+            "HotSideProperties": {
+              "block": "water_property_package"
+            },
+            "ColdSideProperties": {
+              "block": "water_property_package"
+            },
+            "RefrigerantProperties": {
+              "block": "water_property_package"
+            }
+          },
+          "domain_bindings": {
+            "time": "time"
+          }
+        },
+        "building": {
+          "block": "building_thermal_zone",
+          "domain_bindings": {
+            "time": "time"
+          }
+        },
+        "supply_state": {
+          "block": "water_property_package",
+          "domain_bindings": {
+            "time": "time"
+          }
+        }
+      },
+      "constraints": {
+        "building_temperature": {
+          "lhs": "building.boundary.supply_temperature[t]",
+          "rhs": "supply_state.properties.temperature[t]",
+          "determines": "building.boundary.supply_temperature[t]",
+          "for_each": {
+            "t": "time"
+          }
+        },
+        "building_coupling": {
+          "lhs": "building.boundary.interzone_heat[t]",
+          "rhs": "0 * building.thermal.heating[t]",
+          "determines": "building.boundary.interzone_heat[t]",
+          "for_each": {
+            "t": "time"
+          }
+        },
+        "return_enthalpy": {
+          "lhs": "heat_pump.sink_inlet.enthalpy[t]",
+          "rhs": "(building.outlet.flow[t] * building.outlet.enthalpy[t]) / heat_pump.sink_inlet.flow[t]",
+          "determines": "heat_pump.sink_inlet.enthalpy[t]",
+          "for_each": {
+            "t": "time"
+          }
+        },
+        "supply_pressure": {
+          "lhs": "supply_state.state.pressure[t]",
+          "rhs": "heat_pump.sink_outlet.pressure[t]",
+          "determines": "supply_state.state.pressure[t]",
+          "for_each": {
+            "t": "time"
+          }
+        },
+        "supply_enthalpy": {
+          "lhs": "supply_state.state.enthalpy[t]",
+          "rhs": "heat_pump.sink_outlet.enthalpy[t]",
+          "determines": "supply_state.state.enthalpy[t]",
+          "for_each": {
+            "t": "time"
+          }
+        }
+      },
+      "connections": {
+        "building_supply": {
+          "from": "heat_pump.sink_outlet",
+          "to": "building.inlet"
+        }
+      }
+    },
+    "floors": {
+      "blocks": {
+        "heat_pump": {
+          "block": "heat_pump",
+          "block_arguments": {
+            "HotSideProperties": {
+              "block": "water_property_package"
+            },
+            "ColdSideProperties": {
+              "block": "water_property_package"
+            },
+            "RefrigerantProperties": {
+              "block": "water_property_package"
+            }
+          },
+          "domain_bindings": {
+            "time": "time"
+          }
+        },
+        "floor_1": {
+          "block": "building_thermal_zone",
+          "domain_bindings": {
+            "time": "time"
+          }
+        },
+        "floor_2": {
+          "block": "building_thermal_zone",
+          "domain_bindings": {
+            "time": "time"
+          }
+        },
+        "floor_3": {
+          "block": "building_thermal_zone",
+          "domain_bindings": {
+            "time": "time"
+          }
+        },
+        "supply_state": {
+          "block": "water_property_package",
+          "domain_bindings": {
+            "time": "time"
+          }
+        }
+      },
+      "constraints": {
+        "floor_1_pressure": {
+          "lhs": "floor_1.inlet.pressure[t]",
+          "rhs": "heat_pump.sink_outlet.pressure[t]",
+          "determines": "floor_1.inlet.pressure[t]",
+          "for_each": {
+            "t": "time"
+          }
+        },
+        "floor_1_enthalpy": {
+          "lhs": "floor_1.inlet.enthalpy[t]",
+          "rhs": "heat_pump.sink_outlet.enthalpy[t]",
+          "determines": "floor_1.inlet.enthalpy[t]",
+          "for_each": {
+            "t": "time"
+          }
+        },
+        "floor_1_temperature": {
+          "lhs": "floor_1.boundary.supply_temperature[t]",
+          "rhs": "supply_state.properties.temperature[t]",
+          "determines": "floor_1.boundary.supply_temperature[t]",
+          "for_each": {
+            "t": "time"
+          }
+        },
+        "floor_1_coupling": {
+          "lhs": "floor_1.boundary.interzone_heat[t]",
+          "rhs": "parameters.interfloor_conductance[t] * (floor_2.thermal.temperature[t] - floor_1.thermal.temperature[t])",
+          "determines": "floor_1.boundary.interzone_heat[t]",
+          "for_each": {
+            "t": "time"
+          }
+        },
+        "floor_2_pressure": {
+          "lhs": "floor_2.inlet.pressure[t]",
+          "rhs": "heat_pump.sink_outlet.pressure[t]",
+          "determines": "floor_2.inlet.pressure[t]",
+          "for_each": {
+            "t": "time"
+          }
+        },
+        "floor_2_enthalpy": {
+          "lhs": "floor_2.inlet.enthalpy[t]",
+          "rhs": "heat_pump.sink_outlet.enthalpy[t]",
+          "determines": "floor_2.inlet.enthalpy[t]",
+          "for_each": {
+            "t": "time"
+          }
+        },
+        "floor_2_temperature": {
+          "lhs": "floor_2.boundary.supply_temperature[t]",
+          "rhs": "supply_state.properties.temperature[t]",
+          "determines": "floor_2.boundary.supply_temperature[t]",
+          "for_each": {
+            "t": "time"
+          }
+        },
+        "floor_2_coupling": {
+          "lhs": "floor_2.boundary.interzone_heat[t]",
+          "rhs": "parameters.interfloor_conductance[t] * (floor_1.thermal.temperature[t] - floor_2.thermal.temperature[t]) + parameters.interfloor_conductance[t] * (floor_3.thermal.temperature[t] - floor_2.thermal.temperature[t])",
+          "determines": "floor_2.boundary.interzone_heat[t]",
+          "for_each": {
+            "t": "time"
+          }
+        },
+        "floor_3_pressure": {
+          "lhs": "floor_3.inlet.pressure[t]",
+          "rhs": "heat_pump.sink_outlet.pressure[t]",
+          "determines": "floor_3.inlet.pressure[t]",
+          "for_each": {
+            "t": "time"
+          }
+        },
+        "floor_3_enthalpy": {
+          "lhs": "floor_3.inlet.enthalpy[t]",
+          "rhs": "heat_pump.sink_outlet.enthalpy[t]",
+          "determines": "floor_3.inlet.enthalpy[t]",
+          "for_each": {
+            "t": "time"
+          }
+        },
+        "floor_3_temperature": {
+          "lhs": "floor_3.boundary.supply_temperature[t]",
+          "rhs": "supply_state.properties.temperature[t]",
+          "determines": "floor_3.boundary.supply_temperature[t]",
+          "for_each": {
+            "t": "time"
+          }
+        },
+        "floor_3_coupling": {
+          "lhs": "floor_3.boundary.interzone_heat[t]",
+          "rhs": "parameters.interfloor_conductance[t] * (floor_2.thermal.temperature[t] - floor_3.thermal.temperature[t])",
+          "determines": "floor_3.boundary.interzone_heat[t]",
+          "for_each": {
+            "t": "time"
+          }
+        },
+        "return_enthalpy": {
+          "lhs": "heat_pump.sink_inlet.enthalpy[t]",
+          "rhs": "(floor_1.outlet.flow[t] * floor_1.outlet.enthalpy[t] + floor_2.outlet.flow[t] * floor_2.outlet.enthalpy[t] + floor_3.outlet.flow[t] * floor_3.outlet.enthalpy[t]) / heat_pump.sink_inlet.flow[t]",
+          "determines": "heat_pump.sink_inlet.enthalpy[t]",
+          "for_each": {
+            "t": "time"
+          }
+        },
+        "total_flow": {
+          "lhs": "heat_pump.sink_inlet.flow[t]",
+          "rhs": "floor_1.inlet.flow[t] + floor_2.inlet.flow[t] + floor_3.inlet.flow[t]",
+          "determines": "heat_pump.sink_inlet.flow[t]",
+          "for_each": {
+            "t": "time"
+          }
+        },
+        "supply_pressure": {
+          "lhs": "supply_state.state.pressure[t]",
+          "rhs": "heat_pump.sink_outlet.pressure[t]",
+          "determines": "supply_state.state.pressure[t]",
+          "for_each": {
+            "t": "time"
+          }
+        },
+        "supply_enthalpy": {
+          "lhs": "supply_state.state.enthalpy[t]",
+          "rhs": "heat_pump.sink_outlet.enthalpy[t]",
+          "determines": "supply_state.state.enthalpy[t]",
+          "for_each": {
+            "t": "time"
+          }
+        }
+      },
+      "connections": {}
+    }
+  }
+}

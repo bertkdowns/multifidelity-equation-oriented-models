@@ -1,0 +1,250 @@
+[
+  {
+    "tag": "source_flow",
+    "resource_type": "assumption",
+    "variable_path": "heat_pump.source_inlet.flow",
+    "value": 1,
+    "unit": "kg/s",
+    "trust_rank": 5
+  },
+  {
+    "tag": "source_pressure",
+    "resource_type": "assumption",
+    "variable_path": "heat_pump.source_inlet.pressure",
+    "value": 200000,
+    "unit": "Pa",
+    "trust_rank": 5
+  },
+  {
+    "tag": "source_temperature",
+    "resource_type": "assumption",
+    "variable_path": "heat_pump.source_inlet_state.properties.temperature",
+    "value": 285.15,
+    "unit": "K",
+    "trust_rank": 5
+  },
+  {
+    "tag": "sink_pressure",
+    "resource_type": "assumption",
+    "variable_path": "heat_pump.sink_inlet.pressure",
+    "value": 200000,
+    "unit": "Pa",
+    "trust_rank": 5
+  },
+  {
+    "tag": "cop",
+    "resource_type": "assumption",
+    "variable_path": "heat_pump.cop_model.parameters.cop",
+    "value": 4,
+    "unit": "dimensionless",
+    "trust_rank": 5
+  },
+  {
+    "tag": "power",
+    "resource_type": "assumption",
+    "variable_path": "heat_pump.power_model.parameters.electrical_power",
+    "value": 1500,
+    "unit": "W",
+    "trust_rank": 5
+  },
+  {
+    "tag": "coupling",
+    "resource_type": "assumption",
+    "variable_path": "parameters.interfloor_conductance",
+    "value": 100,
+    "unit": "W/K",
+    "trust_rank": 5
+  },
+  {
+    "tag": "floor_1_flow",
+    "resource_type": "assumption",
+    "variable_path": "floor_1.inlet.flow",
+    "value": 0.2,
+    "unit": "kg/s",
+    "trust_rank": 5
+  },
+  {
+    "tag": "floor_1_capacity",
+    "resource_type": "assumption",
+    "variable_path": "floor_1.parameters.capacity",
+    "value": 10000000.0,
+    "unit": "J/K",
+    "trust_rank": 5
+  },
+  {
+    "tag": "floor_1_loss_coefficient",
+    "resource_type": "assumption",
+    "variable_path": "floor_1.parameters.loss_coefficient",
+    "value": 100,
+    "unit": "W/K",
+    "trust_rank": 5
+  },
+  {
+    "tag": "floor_1_emitter_conductance",
+    "resource_type": "assumption",
+    "variable_path": "floor_1.parameters.emitter_conductance",
+    "value": 266.6666666666667,
+    "unit": "W/K",
+    "trust_rank": 5
+  },
+  {
+    "tag": "floor_1_water_cp",
+    "resource_type": "assumption",
+    "variable_path": "floor_1.parameters.water_cp",
+    "value": 4180,
+    "unit": "J/kg/K",
+    "trust_rank": 5
+  },
+  {
+    "tag": "floor_1_outdoors",
+    "resource_type": "assumption",
+    "variable_path": "floor_1.boundary.outdoor_temperature",
+    "value": 278.15,
+    "unit": "K",
+    "trust_rank": 5
+  },
+  {
+    "tag": "floor_1_gains",
+    "resource_type": "assumption",
+    "variable_path": "floor_1.boundary.gains",
+    "value": 0,
+    "unit": "W",
+    "trust_rank": 5
+  },
+  {
+    "tag": "floor_1_initial",
+    "resource_type": "assumption",
+    "variable_path": "floor_1.thermal.temperature",
+    "value": 293.15,
+    "unit": "K",
+    "trust_rank": 5
+  },
+  {
+    "tag": "floor_2_flow",
+    "resource_type": "assumption",
+    "variable_path": "floor_2.inlet.flow",
+    "value": 0.2,
+    "unit": "kg/s",
+    "trust_rank": 5
+  },
+  {
+    "tag": "floor_2_capacity",
+    "resource_type": "assumption",
+    "variable_path": "floor_2.parameters.capacity",
+    "value": 10000000.0,
+    "unit": "J/K",
+    "trust_rank": 5
+  },
+  {
+    "tag": "floor_2_loss_coefficient",
+    "resource_type": "assumption",
+    "variable_path": "floor_2.parameters.loss_coefficient",
+    "value": 130,
+    "unit": "W/K",
+    "trust_rank": 5
+  },
+  {
+    "tag": "floor_2_emitter_conductance",
+    "resource_type": "assumption",
+    "variable_path": "floor_2.parameters.emitter_conductance",
+    "value": 266.6666666666667,
+    "unit": "W/K",
+    "trust_rank": 5
+  },
+  {
+    "tag": "floor_2_water_cp",
+    "resource_type": "assumption",
+    "variable_path": "floor_2.parameters.water_cp",
+    "value": 4180,
+    "unit": "J/kg/K",
+    "trust_rank": 5
+  },
+  {
+    "tag": "floor_2_outdoors",
+    "resource_type": "assumption",
+    "variable_path": "floor_2.boundary.outdoor_temperature",
+    "value": 278.15,
+    "unit": "K",
+    "trust_rank": 5
+  },
+  {
+    "tag": "floor_2_gains",
+    "resource_type": "assumption",
+    "variable_path": "floor_2.boundary.gains",
+    "value": 0,
+    "unit": "W",
+    "trust_rank": 5
+  },
+  {
+    "tag": "floor_2_initial",
+    "resource_type": "assumption",
+    "variable_path": "floor_2.thermal.temperature",
+    "value": 293.15,
+    "unit": "K",
+    "trust_rank": 5
+  },
+  {
+    "tag": "floor_3_flow",
+    "resource_type": "assumption",
+    "variable_path": "floor_3.inlet.flow",
+    "value": 0.2,
+    "unit": "kg/s",
+    "trust_rank": 5
+  },
+  {
+    "tag": "floor_3_capacity",
+    "resource_type": "assumption",
+    "variable_path": "floor_3.parameters.capacity",
+    "value": 10000000.0,
+    "unit": "J/K",
+    "trust_rank": 5
+  },
+  {
+    "tag": "floor_3_loss_coefficient",
+    "resource_type": "assumption",
+    "variable_path": "floor_3.parameters.loss_coefficient",
+    "value": 170,
+    "unit": "W/K",
+    "trust_rank": 5
+  },
+  {
+    "tag": "floor_3_emitter_conductance",
+    "resource_type": "assumption",
+    "variable_path": "floor_3.parameters.emitter_conductance",
+    "value": 266.6666666666667,
+    "unit": "W/K",
+    "trust_rank": 5
+  },
+  {
+    "tag": "floor_3_water_cp",
+    "resource_type": "assumption",
+    "variable_path": "floor_3.parameters.water_cp",
+    "value": 4180,
+    "unit": "J/kg/K",
+    "trust_rank": 5
+  },
+  {
+    "tag": "floor_3_outdoors",
+    "resource_type": "assumption",
+    "variable_path": "floor_3.boundary.outdoor_temperature",
+    "value": 278.15,
+    "unit": "K",
+    "trust_rank": 5
+  },
+  {
+    "tag": "floor_3_gains",
+    "resource_type": "assumption",
+    "variable_path": "floor_3.boundary.gains",
+    "value": 0,
+    "unit": "W",
+    "trust_rank": 5
+  },
+  {
+    "tag": "floor_3_initial",
+    "resource_type": "assumption",
+    "variable_path": "floor_3.thermal.temperature",
+    "value": 293.15,
+    "unit": "K",
+    "trust_rank": 5
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "parameters": [
+    "source_flow",
+    "source_pressure",
+    "source_temperature",
+    "sink_pressure",
+    "cop",
+    "power",
+    "coupling",
+    "flow",
+    "building_capacity",
+    "building_loss_coefficient",
+    "building_emitter_conductance",
+    "building_water_cp",
+    "building_outdoors",
+    "building_gains"
+  ],
+  "initial_values": [
+    "building_initial"
+  ],
+  "replacements": {
+    "source_temperature": "heat_pump.source_inlet.enthalpy"
+  }
+}

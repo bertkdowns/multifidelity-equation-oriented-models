@@ -1,0 +1,100 @@
+{
+  "formulation": "floors",
+  "subblocks": {
+    "heat_pump": {
+      "formulation": "aggregate",
+      "subblocks": {
+        "cop_model": {
+          "formulation": "specified"
+        },
+        "source_inlet_state": {
+          "formulation": "evaluate",
+          "subblocks": {
+            "fluid": {
+              "formulation": "constant_properties",
+              "subblocks": {
+                "water": {
+                  "formulation": "constant_properties"
+                }
+              }
+            }
+          }
+        },
+        "source_outlet_state": {
+          "formulation": "evaluate",
+          "subblocks": {
+            "fluid": {
+              "formulation": "constant_properties",
+              "subblocks": {
+                "water": {
+                  "formulation": "constant_properties"
+                }
+              }
+            }
+          }
+        },
+        "sink_inlet_state": {
+          "formulation": "evaluate",
+          "subblocks": {
+            "fluid": {
+              "formulation": "constant_properties",
+              "subblocks": {
+                "water": {
+                  "formulation": "constant_properties"
+                }
+              }
+            }
+          }
+        },
+        "sink_outlet_state": {
+          "formulation": "evaluate",
+          "subblocks": {
+            "fluid": {
+              "formulation": "constant_properties",
+              "subblocks": {
+                "water": {
+                  "formulation": "constant_properties"
+                }
+              }
+            }
+          }
+        },
+        "power_model": {
+          "formulation": "specified"
+        }
+      }
+    },
+    "floor_1": {
+      "formulation": "rc",
+      "subblocks": {
+        "emitter": {
+          "formulation": "energy_balance"
+        }
+      }
+    },
+    "floor_2": {
+      "formulation": "rc",
+      "subblocks": {
+        "emitter": {
+          "formulation": "energy_balance"
+        }
+      }
+    },
+    "floor_3": {
+      "formulation": "rc",
+      "subblocks": {
+        "emitter": {
+          "formulation": "energy_balance"
+        }
+      }
+    },
+    "supply_state": {
+      "formulation": "constant_properties",
+      "subblocks": {
+        "water": {
+          "formulation": "constant_properties"
+        }
+      }
+    }
+  }
+}

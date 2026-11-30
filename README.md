@@ -26,6 +26,7 @@ The [model viewer](model-viewer/README.md) browses the JSON definitions in `src/
 - [`examples/resources/`](examples/resources/): resource documents and record inspection.
 - [`examples/parameters/`](examples/parameters/): applying operating parameters.
 - [`examples/dynamic_tank/`](examples/dynamic_tank/): dynamic model construction and initial conditions.
+- [`examples/building_heat_pump/`](examples/building_heat_pump/): water-to-water heat pump with lumped or per-floor building thermal dynamics.
 - [`examples/steam_generating_heat_pump_system/`](examples/steam_generating_heat_pump_system/): one SGHP plant with independently selectable SGHP and PHNIX representations.
 
 ## Run

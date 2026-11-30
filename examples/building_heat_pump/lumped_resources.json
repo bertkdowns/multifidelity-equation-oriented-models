@@ -1,0 +1,122 @@
+[
+  {
+    "tag": "source_flow",
+    "resource_type": "assumption",
+    "variable_path": "heat_pump.source_inlet.flow",
+    "value": 1,
+    "unit": "kg/s",
+    "trust_rank": 5
+  },
+  {
+    "tag": "source_pressure",
+    "resource_type": "assumption",
+    "variable_path": "heat_pump.source_inlet.pressure",
+    "value": 200000,
+    "unit": "Pa",
+    "trust_rank": 5
+  },
+  {
+    "tag": "source_temperature",
+    "resource_type": "assumption",
+    "variable_path": "heat_pump.source_inlet_state.properties.temperature",
+    "value": 285.15,
+    "unit": "K",
+    "trust_rank": 5
+  },
+  {
+    "tag": "sink_pressure",
+    "resource_type": "assumption",
+    "variable_path": "heat_pump.sink_inlet.pressure",
+    "value": 200000,
+    "unit": "Pa",
+    "trust_rank": 5
+  },
+  {
+    "tag": "cop",
+    "resource_type": "assumption",
+    "variable_path": "heat_pump.cop_model.parameters.cop",
+    "value": 4,
+    "unit": "dimensionless",
+    "trust_rank": 5
+  },
+  {
+    "tag": "power",
+    "resource_type": "assumption",
+    "variable_path": "heat_pump.power_model.parameters.electrical_power",
+    "value": 1500,
+    "unit": "W",
+    "trust_rank": 5
+  },
+  {
+    "tag": "coupling",
+    "resource_type": "assumption",
+    "variable_path": "parameters.interfloor_conductance",
+    "value": 0,
+    "unit": "W/K",
+    "trust_rank": 5
+  },
+  {
+    "tag": "flow",
+    "resource_type": "assumption",
+    "variable_path": "heat_pump.sink_inlet.flow",
+    "value": 0.6,
+    "unit": "kg/s",
+    "trust_rank": 5
+  },
+  {
+    "tag": "building_capacity",
+    "resource_type": "assumption",
+    "variable_path": "building.parameters.capacity",
+    "value": 30000000.0,
+    "unit": "J/K",
+    "trust_rank": 5
+  },
+  {
+    "tag": "building_loss_coefficient",
+    "resource_type": "assumption",
+    "variable_path": "building.parameters.loss_coefficient",
+    "value": 400.0,
+    "unit": "W/K",
+    "trust_rank": 5
+  },
+  {
+    "tag": "building_emitter_conductance",
+    "resource_type": "assumption",
+    "variable_path": "building.parameters.emitter_conductance",
+    "value": 800.0,
+    "unit": "W/K",
+    "trust_rank": 5
+  },
+  {
+    "tag": "building_water_cp",
+    "resource_type": "assumption",
+    "variable_path": "building.parameters.water_cp",
+    "value": 4180,
+    "unit": "J/kg/K",
+    "trust_rank": 5
+  },
+  {
+    "tag": "building_outdoors",
+    "resource_type": "assumption",
+    "variable_path": "building.boundary.outdoor_temperature",
+    "value": 278.15,
+    "unit": "K",
+    "trust_rank": 5
+  },
+  {
+    "tag": "building_gains",
+    "resource_type": "assumption",
+    "variable_path": "building.boundary.gains",
+    "value": 0,
+    "unit": "W",
+    "trust_rank": 5
+  },
+  {
+    "tag": "building_initial",
+    "resource_type": "assumption",
+    "variable_path": "building.thermal.temperature",
+    "value": 293.15,
+    "unit": "K",
+    "trust_rank": 5
+  }
+]
