@@ -20,6 +20,8 @@ import {indexResults, resultPreview, sameModel} from './results.js';
 import { useStoredCatalogs } from './use-stored-catalogs.js';
 import { loadActiveBlock, saveActiveBlock } from './catalog-storage.js';
 import { defaultModel, analyzeModel } from './model_selection.js';
+import { makeSheet, parentLinks } from './sheet.js';
+import SheetView from './SheetView.jsx';
 
 for (const [name, color] of Object.entries(diagramColors)) document.documentElement.style.setProperty(`--diagram-${name}`, color);
 
@@ -193,6 +195,20 @@ function App() {
     const graph = makeGraph(current, formulation, registry, view, replacements.pairs, prefix);
     return {...graph, warnings: [...graph.warnings, ...replacements.warnings]};
   }, [current, formulation, view, replacements, prefix]);
+  // The parent's formulation, for the equations and connections that supply this occurrence.
+  const parentFormulation = useMemo(() => {
+    if (trail.length < 2) return null;
+    let selected = model_document, chosen = null;
+    for (let index = 0; index < trail.length - 1; index++) {
+      const ancestorPath = trail.slice(0, index + 1).map(item => item.alias).join('/');
+      chosen = choices[ancestorPath] ?? selected?.formulation ?? Object.keys(trail[index].definition.formulations)[0];
+      selected = chosen === selected?.formulation ? selected?.subblocks?.[trail[index + 1].alias] : undefined;
+    }
+    return chosen;
+  }, [trail, choices, model_document]);
+  const sheet = useMemo(() => view !== 'sheet' ? null : makeSheet(current, formulation, registry, {
+    links: trail.length > 1 ? parentLinks(trail.at(-2), parentFormulation, current.alias) : new Map(),
+  }), [view, current, formulation, trail, parentFormulation]);
   const resultsContext={index:showResults ? resultIndex : new Map(),prefix,inspect:setSelection,status:resultFile?.catalog.solve.status,specifiedTags,mode:resultFile?.catalog.mode,timeUnit:resultFile?.catalog.time_unit,timeDomains};
   function openWorkspace(workspace, filename) {
     const root = workspace.results.block_id;
@@ -268,7 +284,8 @@ function App() {
     </aside>
     <div className="workspace"><div className="workspace-tabs" role="group" aria-label="Workspace mode"><button aria-pressed={mode === 'diagram'} onClick={() => setMode('diagram')}>Blocks</button><button aria-pressed={mode === 'model_document'} onClick={() => setMode('model_document')}>Model</button><button aria-pressed={mode === 'resources'} onClick={() => setMode('resources')}>Resources</button><button aria-pressed={mode === 'results'} onClick={() => setMode('results')}>Results</button><button aria-pressed={mode === 'feeds'} onClick={() => setMode('feeds')}>Feeds</button></div><nav aria-label="Block breadcrumb">{trail.map((item, index) => <React.Fragment key={index}>{index > 0 && <span>/</span>}<button onClick={() => { setTrail(trail.slice(0, index + 1)); setSelection(null); }}>{item.alias}</button></React.Fragment>)}</nav>
       {mode === 'feeds' ? <FeedsPanel key={rootId} root={rootId} file={feedFile} onChange={file => setFeedFiles(previous => ({ ...previous, [rootId]: file }))} onClear={() => setFeedFiles(previous => ({ ...previous, [rootId]: null }))}/> : mode === 'results' ? <ResultsPanel key={rootId} root={trail[0]} file={resultFile} model_document={model_document} registry={registry} resources={resourcesFile?.records} onChange={loadResults} onClear={()=>setResultFiles(previous=>({...previous,[rootId]:null}))} onUseModel={updateModel}/> : mode === 'resources' ? <ResourcesPanel key={rootId} root={trail[0]} file={resourcesFile} analysis={model_documentAnalysis} registry={registry} onChange={setResources} uploadControl={<ResourceUpload key={rootId} file={resourcesFile} root={rootId} onLoad={setResources} onClear={() => setResources(null)}/>}/> : mode === 'model_document' ? <ModelPanel key={rootId} context={trail[0]} document={model_document} analysis={model_documentAnalysis} registry={registry} onChange={updateModel} onInspect={inspectModel}/> : <>
-      <div className="canvas-title"><div><small>FORMULATION</small><h2>{formulation ?? 'No formulations'}</h2></div><div className="view-toggle" role="group" aria-label="Diagram view">{['summary', 'detailed'].map(mode => <button key={mode} aria-pressed={view === mode} onClick={() => setView(mode)}>{mode === 'summary' ? 'Summary' : 'Detailed'}</button>)}</div><span>{graph.nodes.length} nodes · {visibleEdges(graph.edges, arrowVisibility).filter(edge => !edge.hidden).length} / {graph.edges.length} links</span></div>
+      <div className="canvas-title"><div><small>FORMULATION</small><h2>{formulation ?? 'No formulations'}</h2></div><div className="view-toggle" role="group" aria-label="Diagram view">{['summary', 'detailed', 'sheet'].map(mode => <button key={mode} aria-pressed={view === mode} onClick={() => setView(mode)}>{{summary: 'Summary', detailed: 'Detailed', sheet: 'Sheet'}[mode]}</button>)}</div>{view !== 'sheet' && <span>{graph.nodes.length} nodes · {visibleEdges(graph.edges, arrowVisibility).filter(edge => !edge.hidden).length} / {graph.edges.length} links</span>}</div>
+      {view === 'sheet' ? <SheetView key={`${path}:${formulation}`} sheet={sheet} definitionId={current.definition.id} formulation={formulation} results={resultsContext} resources={resourcesContext} onInspect={setSelection} onExplore={explore}/> :
       <div className="canvas"><SavedLayoutFlow key={`${path}:${formulation}:${view}:${JSON.stringify(replacements.pairs)}`} graph={graph} arrowVisibility={arrowVisibility} storageKey={layoutKey(current.definition.id, formulation, view)} nodeTypes={nodeTypes} fitView fitViewOptions={{ padding: 0.15 }} minZoom={0.05} maxZoom={2} nodesConnectable={false} deleteKeyCode={null}
         selectionOnDrag selectionMode={SelectionMode.Partial} panOnDrag={[1, 2]} multiSelectionKeyCode={['Control', 'Meta']}
         onPaneClick={() => setSelection(null)}
@@ -278,7 +295,7 @@ function App() {
         onEdgeClick={(_, edge) => setSelection({ title: edge.data.kind === 'replacement' ? 'Variable replacement' : edge.label, connection: edge.data.kind === 'replacement' ? { kind: 'replacement', fixed_variable: edge.data.from, replaced_input: edge.data.to, resources_record: edge.data.recordTag } : { from: (edge.data.sourcePort ?? edge.sourceHandle)?.replace(/:out$/, ''), to: (edge.data.targetPort ?? edge.targetHandle)?.replace(/:in$/, ''), kind: edge.data.kind } })}>
         <Panel position="top-right" className="arrow-controls nodrag nopan"><fieldset><legend>Show arrows</legend>{Object.entries(arrowTypes).map(([kind, label]) => <label key={kind}><input type="checkbox" checked={arrowVisibility[kind]} onChange={event => setArrowVisibility(previous => ({...previous, [kind]: event.target.checked}))}/><span className={`arrow-swatch ${kind}`} aria-hidden="true"/>{label}</label>)}</fieldset></Panel>
         <Background color="#d8dee5" gap={22}/><Controls/><MiniMap pannable zoomable nodeColor={node => diagramColors[node.data.kind]}/>
-      </SavedLayoutFlow></div></>}
+      </SavedLayoutFlow></div>}</>}
     </div>
   </main></ResultsContext.Provider></ResourceContext.Provider>;
 }

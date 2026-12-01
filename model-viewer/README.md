@@ -50,6 +50,30 @@ model through another parent or alias reuses its layout. Positions survive page
 reloads; newly added nodes retain their automatic positions. Storage is local to
 this browser and site origin. Summary rotations and flips are saved alongside positions.
 
+### Sheet view
+
+**Sheet** (next to Summary and Detailed) shows the selected formulation as a
+spreadsheet. Each lettered column has name, value and equation sub-columns.
+Column A holds the block's input structs, the last column its output structs,
+and child blocks sit between them as cards showing only their public structs.
+A struct is marked by a bar down the left of its variables.
+
+Each equation appears on the variable it `determines`. A child's outputs read
+"(determined by child)", and outputs of an external formulation read "External"
+(click for the provider and dependencies). A connected struct collapses to one `≡` row, and outputs
+copied from a child show `≡ child.struct.variable`. When you open a child (click
+its card title or **Open ›**), inputs show the connection or equation in the
+parent that supplies them. Child variables that the parent never references are
+hidden behind each card's **+n unused** button.
+
+Values come from the loaded results snapshot, or else a resource preview. A
+time-indexed value shows a sparkline of the series and its last value; click it
+for the full chart. Drag a card by its header to move it. Cards snap to whole
+cells, push overlapping cards down, and dropping one to the right of the last
+models column adds a column. Layouts are stored per block definition and
+formulation in browser storage; **Reset layout** restores the default.
+Solve-block shading and structural diagnostics are not shown yet.
+
 ### Resource overlays
 
 Open **Resource** (or **Choose resources** in the sidebar) and drop an
