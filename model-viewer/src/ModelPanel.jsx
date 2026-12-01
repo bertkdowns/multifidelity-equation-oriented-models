@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { analyzeModel, defaultModel, parseModel, replaceSelection } from './model_selection.js';
 import { variableLabel } from './graph.js';
-import ModelTreeView from './ModelTreeView.jsx';
 import ModelTreeTable from './ModelTreeTable.jsx';
 
 function InputGroups({ items, root }) {
@@ -18,7 +17,6 @@ export default function ModelPanel({ context, document, analysis, registry, onCh
   const [fileError, setFileError] = useState('');
   const [loading, setLoading] = useState(false);
   const [downloadUrl, setDownloadUrl] = useState('');
-  const [layout, setLayout] = useState('tree');
   useEffect(() => {
     const url = URL.createObjectURL(new Blob([JSON.stringify(document, null, 2) + '\n'], { type: 'application/json' }));
     setDownloadUrl(url);
@@ -51,16 +49,13 @@ export default function ModelPanel({ context, document, analysis, registry, onCh
       {fileError && <pre role="alert">{fileError}</pre>}
     </section>
     {analysis.errors.length > 0 && <div className="model_document-errors" role="alert"><b>Complete or correct these choices before downloading</b>{analysis.errors.slice(0, 30).map((error, index) => <p key={index}>{error}</p>)}</div>}
-    <div className="model-layout-toggle view-toggle" role="group" aria-label="Model layout">{[['tree', 'Tree'], ['list', 'Table']].map(([value, label]) => <button key={value} aria-pressed={layout === value} onClick={() => setLayout(value)}>{label}</button>)}</div>
-    {layout === 'tree' ? <section className="model-tree"><h3>Formulation choices and {analysis.inputs.length} required input families</h3>
-      <ModelTreeView analysis={analysis} root={root} onChoose={choose} onInspect={onInspect}/></section> :
-    <><section className="model-table"><h3>Formulation choices</h3>
+    <section className="model-table"><h3>Formulation choices</h3>
       <ModelTreeTable analysis={analysis} root={root} onChoose={choose} onInspect={onInspect}/></section>
       <section className="model_document-inputs model-table-inputs"><h3>{analysis.inputs.length} required input families</h3>
         <p>{analysis.errors.length ? 'Partial summary until all choices are valid. ' : ''}Inputs not supplied by parent equations or connections. A block can be partially supplied, so only the remaining fields are listed. This is declaration coverage, not a solvability check.</p>
         {!analysis.inputs.length && !analysis.errors.length && <p>No external input families required.</p>}
         <div className="required-input-grid"><InputGroups items={analysis.inputs} root={root}/></div>
         {analysis.initial.length > 0 && <><h3>{analysis.initial.length} dynamic initial-state families</h3><p>Separate initial profiles for derivative targets when building in dynamic mode.</p><div className="required-input-grid"><InputGroups items={analysis.initial} root={root}/></div></>}
-      </section></>}
+      </section>
   </div>;
 }
