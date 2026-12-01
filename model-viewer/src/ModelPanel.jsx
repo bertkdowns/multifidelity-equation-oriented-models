@@ -1,6 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { analyzeModel, defaultModel, parseModel, replaceSelection } from './model_selection.js';
 import { variableLabel } from './graph.js';
+import ModelTreeView from './ModelTreeView.jsx';
+import ModelTreeTable from './ModelTreeTable.jsx';
 
 function InputGroups({ items, root }) {
   const groups = new Map();
@@ -16,6 +18,7 @@ export default function ModelPanel({ context, document, analysis, registry, onCh
   const [fileError, setFileError] = useState('');
   const [loading, setLoading] = useState(false);
   const [downloadUrl, setDownloadUrl] = useState('');
+  const [layout, setLayout] = useState('tree');
   useEffect(() => {
     const url = URL.createObjectURL(new Blob([JSON.stringify(document, null, 2) + '\n'], { type: 'application/json' }));
     setDownloadUrl(url);
@@ -23,6 +26,10 @@ export default function ModelPanel({ context, document, analysis, registry, onCh
   }, [document]);
   const root = context.definition.id;
   const byPath = new Map(analysis.occurrences.map(item => [JSON.stringify(item.path), item]));
+  const choose = useCallback((path, formulation) => {
+    const occurrence = byPath.get(JSON.stringify(path));
+    if (occurrence) onChange(replaceSelection(document, path, defaultModel(occurrence.context, registry, formulation)));
+  }, [analysis, document, registry, onChange]);
   async function upload(file) {
     if (!file) return;
     setLoading(true); setFileError('');
@@ -35,23 +42,6 @@ export default function ModelPanel({ context, document, analysis, registry, onCh
     } catch (error) { setFileError(error.message); }
     finally { setLoading(false); }
   }
-  function tree(path) {
-    const occurrence = byPath.get(JSON.stringify(path));
-    if (!occurrence) return null;
-    const { context: model, selection } = occurrence;
-    const prefix = path.length ? path.join('.') + '.' : '';
-    const count = analysis.inputs.filter(input => input.path.startsWith(prefix)).length;
-    return <details className="model_document-node" key={JSON.stringify(path)} open={path.length < 2}>
-      <summary><strong>{path.at(-1) ?? root}</strong><span>{model.definition.id} · {count} input families in subtree</span></summary>
-      <div className="model_document-choice"><label>Formulation for {path.join('.') || root}
-        <select value={selection?.formulation ?? ''} onChange={event => onChange(replaceSelection(document, path, defaultModel(model, registry, event.target.value)))}>
-          {!model.definition.formulations[selection?.formulation] && <option value="">Choose formulation…</option>}
-          {Object.keys(model.definition.formulations).map(name => <option key={name} value={name} style={{ fontWeight: name === selection?.formulation ? 700 : 400 }}>{name}</option>)}
-        </select></label><button disabled={!model.definition.formulations[selection?.formulation]} onClick={() => onInspect(path)}>View diagram</button>
-      </div>
-      {Object.keys(selection?.subblocks ?? {}).map(alias => tree([...path, alias]))}
-    </details>;
-  }
   return <div className="model_document-panel">
     <header className="model_document-header"><div><h2>Model · {root}</h2><p>Choose one formulation per occurrence. Changing a formulation creates default choices for its new subtree.</p></div>
       <a className="model_document-download" href={!analysis.errors.length ? downloadUrl : undefined} download={`${root}_model_selection.json`} aria-disabled={!!analysis.errors.length || !downloadUrl}>Download model document JSON</a></header>
@@ -61,12 +51,16 @@ export default function ModelPanel({ context, document, analysis, registry, onCh
       {fileError && <pre role="alert">{fileError}</pre>}
     </section>
     {analysis.errors.length > 0 && <div className="model_document-errors" role="alert"><b>Complete or correct these choices before downloading</b>{analysis.errors.slice(0, 30).map((error, index) => <p key={index}>{error}</p>)}</div>}
-    <div className="model_document-columns"><section><h3>Formulation choices</h3>{tree([])}</section>
-      <section className="model_document-inputs"><h3>{analysis.inputs.length} required input families</h3>
+    <div className="model-layout-toggle view-toggle" role="group" aria-label="Model layout">{[['tree', 'Tree'], ['list', 'Table']].map(([value, label]) => <button key={value} aria-pressed={layout === value} onClick={() => setLayout(value)}>{label}</button>)}</div>
+    {layout === 'tree' ? <section className="model-tree"><h3>Formulation choices and {analysis.inputs.length} required input families</h3>
+      <ModelTreeView analysis={analysis} root={root} onChoose={choose} onInspect={onInspect}/></section> :
+    <><section className="model-table"><h3>Formulation choices</h3>
+      <ModelTreeTable analysis={analysis} root={root} onChoose={choose} onInspect={onInspect}/></section>
+      <section className="model_document-inputs model-table-inputs"><h3>{analysis.inputs.length} required input families</h3>
         <p>{analysis.errors.length ? 'Partial summary until all choices are valid. ' : ''}Inputs not supplied by parent equations or connections. A block can be partially supplied, so only the remaining fields are listed. This is declaration coverage, not a solvability check.</p>
         {!analysis.inputs.length && !analysis.errors.length && <p>No external input families required.</p>}
-        <InputGroups items={analysis.inputs} root={root}/>
-        {analysis.initial.length > 0 && <><h3>{analysis.initial.length} dynamic initial-state families</h3><p>Separate initial profiles for derivative targets when building in dynamic mode.</p><InputGroups items={analysis.initial} root={root}/></>}
-      </section></div>
+        <div className="required-input-grid"><InputGroups items={analysis.inputs} root={root}/></div>
+        {analysis.initial.length > 0 && <><h3>{analysis.initial.length} dynamic initial-state families</h3><p>Separate initial profiles for derivative targets when building in dynamic mode.</p><div className="required-input-grid"><InputGroups items={analysis.initial} root={root}/></div></>}
+      </section></>}
   </div>;
 }
