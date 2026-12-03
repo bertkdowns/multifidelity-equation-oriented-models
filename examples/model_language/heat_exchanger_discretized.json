@@ -1,0 +1,610 @@
+{
+  "formulation": "flowsheet",
+  "subblocks": {
+    "heat_exchanger": {
+      "formulation": "discretized",
+      "subblocks": {
+        "cell_1": {
+          "formulation": "lumped",
+          "subblocks": {
+            "hot_inlet_state": {
+              "formulation": "evaluate",
+              "subblocks": {
+                "fluid": {
+                  "formulation": "constant_properties",
+                  "subblocks": {
+                    "water": {
+                      "formulation": "constant_properties"
+                    }
+                  }
+                }
+              }
+            },
+            "hot_outlet_state": {
+              "formulation": "evaluate",
+              "subblocks": {
+                "fluid": {
+                  "formulation": "constant_properties",
+                  "subblocks": {
+                    "water": {
+                      "formulation": "constant_properties"
+                    }
+                  }
+                }
+              }
+            },
+            "cold_inlet_state": {
+              "formulation": "evaluate",
+              "subblocks": {
+                "fluid": {
+                  "formulation": "constant_properties",
+                  "subblocks": {
+                    "water": {
+                      "formulation": "constant_properties"
+                    }
+                  }
+                }
+              }
+            },
+            "cold_outlet_state": {
+              "formulation": "evaluate",
+              "subblocks": {
+                "fluid": {
+                  "formulation": "constant_properties",
+                  "subblocks": {
+                    "water": {
+                      "formulation": "constant_properties"
+                    }
+                  }
+                }
+              }
+            },
+            "driving_force": {
+              "formulation": "smooth"
+            }
+          }
+        },
+        "cell_2": {
+          "formulation": "lumped",
+          "subblocks": {
+            "hot_inlet_state": {
+              "formulation": "evaluate",
+              "subblocks": {
+                "fluid": {
+                  "formulation": "constant_properties",
+                  "subblocks": {
+                    "water": {
+                      "formulation": "constant_properties"
+                    }
+                  }
+                }
+              }
+            },
+            "hot_outlet_state": {
+              "formulation": "evaluate",
+              "subblocks": {
+                "fluid": {
+                  "formulation": "constant_properties",
+                  "subblocks": {
+                    "water": {
+                      "formulation": "constant_properties"
+                    }
+                  }
+                }
+              }
+            },
+            "cold_inlet_state": {
+              "formulation": "evaluate",
+              "subblocks": {
+                "fluid": {
+                  "formulation": "constant_properties",
+                  "subblocks": {
+                    "water": {
+                      "formulation": "constant_properties"
+                    }
+                  }
+                }
+              }
+            },
+            "cold_outlet_state": {
+              "formulation": "evaluate",
+              "subblocks": {
+                "fluid": {
+                  "formulation": "constant_properties",
+                  "subblocks": {
+                    "water": {
+                      "formulation": "constant_properties"
+                    }
+                  }
+                }
+              }
+            },
+            "driving_force": {
+              "formulation": "smooth"
+            }
+          }
+        },
+        "cell_3": {
+          "formulation": "lumped",
+          "subblocks": {
+            "hot_inlet_state": {
+              "formulation": "evaluate",
+              "subblocks": {
+                "fluid": {
+                  "formulation": "constant_properties",
+                  "subblocks": {
+                    "water": {
+                      "formulation": "constant_properties"
+                    }
+                  }
+                }
+              }
+            },
+            "hot_outlet_state": {
+              "formulation": "evaluate",
+              "subblocks": {
+                "fluid": {
+                  "formulation": "constant_properties",
+                  "subblocks": {
+                    "water": {
+                      "formulation": "constant_properties"
+                    }
+                  }
+                }
+              }
+            },
+            "cold_inlet_state": {
+              "formulation": "evaluate",
+              "subblocks": {
+                "fluid": {
+                  "formulation": "constant_properties",
+                  "subblocks": {
+                    "water": {
+                      "formulation": "constant_properties"
+                    }
+                  }
+                }
+              }
+            },
+            "cold_outlet_state": {
+              "formulation": "evaluate",
+              "subblocks": {
+                "fluid": {
+                  "formulation": "constant_properties",
+                  "subblocks": {
+                    "water": {
+                      "formulation": "constant_properties"
+                    }
+                  }
+                }
+              }
+            },
+            "driving_force": {
+              "formulation": "smooth"
+            }
+          }
+        },
+        "cell_4": {
+          "formulation": "lumped",
+          "subblocks": {
+            "hot_inlet_state": {
+              "formulation": "evaluate",
+              "subblocks": {
+                "fluid": {
+                  "formulation": "constant_properties",
+                  "subblocks": {
+                    "water": {
+                      "formulation": "constant_properties"
+                    }
+                  }
+                }
+              }
+            },
+            "hot_outlet_state": {
+              "formulation": "evaluate",
+              "subblocks": {
+                "fluid": {
+                  "formulation": "constant_properties",
+                  "subblocks": {
+                    "water": {
+                      "formulation": "constant_properties"
+                    }
+                  }
+                }
+              }
+            },
+            "cold_inlet_state": {
+              "formulation": "evaluate",
+              "subblocks": {
+                "fluid": {
+                  "formulation": "constant_properties",
+                  "subblocks": {
+                    "water": {
+                      "formulation": "constant_properties"
+                    }
+                  }
+                }
+              }
+            },
+            "cold_outlet_state": {
+              "formulation": "evaluate",
+              "subblocks": {
+                "fluid": {
+                  "formulation": "constant_properties",
+                  "subblocks": {
+                    "water": {
+                      "formulation": "constant_properties"
+                    }
+                  }
+                }
+              }
+            },
+            "driving_force": {
+              "formulation": "smooth"
+            }
+          }
+        },
+        "cell_5": {
+          "formulation": "lumped",
+          "subblocks": {
+            "hot_inlet_state": {
+              "formulation": "evaluate",
+              "subblocks": {
+                "fluid": {
+                  "formulation": "constant_properties",
+                  "subblocks": {
+                    "water": {
+                      "formulation": "constant_properties"
+                    }
+                  }
+                }
+              }
+            },
+            "hot_outlet_state": {
+              "formulation": "evaluate",
+              "subblocks": {
+                "fluid": {
+                  "formulation": "constant_properties",
+                  "subblocks": {
+                    "water": {
+                      "formulation": "constant_properties"
+                    }
+                  }
+                }
+              }
+            },
+            "cold_inlet_state": {
+              "formulation": "evaluate",
+              "subblocks": {
+                "fluid": {
+                  "formulation": "constant_properties",
+                  "subblocks": {
+                    "water": {
+                      "formulation": "constant_properties"
+                    }
+                  }
+                }
+              }
+            },
+            "cold_outlet_state": {
+              "formulation": "evaluate",
+              "subblocks": {
+                "fluid": {
+                  "formulation": "constant_properties",
+                  "subblocks": {
+                    "water": {
+                      "formulation": "constant_properties"
+                    }
+                  }
+                }
+              }
+            },
+            "driving_force": {
+              "formulation": "smooth"
+            }
+          }
+        },
+        "cell_6": {
+          "formulation": "lumped",
+          "subblocks": {
+            "hot_inlet_state": {
+              "formulation": "evaluate",
+              "subblocks": {
+                "fluid": {
+                  "formulation": "constant_properties",
+                  "subblocks": {
+                    "water": {
+                      "formulation": "constant_properties"
+                    }
+                  }
+                }
+              }
+            },
+            "hot_outlet_state": {
+              "formulation": "evaluate",
+              "subblocks": {
+                "fluid": {
+                  "formulation": "constant_properties",
+                  "subblocks": {
+                    "water": {
+                      "formulation": "constant_properties"
+                    }
+                  }
+                }
+              }
+            },
+            "cold_inlet_state": {
+              "formulation": "evaluate",
+              "subblocks": {
+                "fluid": {
+                  "formulation": "constant_properties",
+                  "subblocks": {
+                    "water": {
+                      "formulation": "constant_properties"
+                    }
+                  }
+                }
+              }
+            },
+            "cold_outlet_state": {
+              "formulation": "evaluate",
+              "subblocks": {
+                "fluid": {
+                  "formulation": "constant_properties",
+                  "subblocks": {
+                    "water": {
+                      "formulation": "constant_properties"
+                    }
+                  }
+                }
+              }
+            },
+            "driving_force": {
+              "formulation": "smooth"
+            }
+          }
+        },
+        "cell_7": {
+          "formulation": "lumped",
+          "subblocks": {
+            "hot_inlet_state": {
+              "formulation": "evaluate",
+              "subblocks": {
+                "fluid": {
+                  "formulation": "constant_properties",
+                  "subblocks": {
+                    "water": {
+                      "formulation": "constant_properties"
+                    }
+                  }
+                }
+              }
+            },
+            "hot_outlet_state": {
+              "formulation": "evaluate",
+              "subblocks": {
+                "fluid": {
+                  "formulation": "constant_properties",
+                  "subblocks": {
+                    "water": {
+                      "formulation": "constant_properties"
+                    }
+                  }
+                }
+              }
+            },
+            "cold_inlet_state": {
+              "formulation": "evaluate",
+              "subblocks": {
+                "fluid": {
+                  "formulation": "constant_properties",
+                  "subblocks": {
+                    "water": {
+                      "formulation": "constant_properties"
+                    }
+                  }
+                }
+              }
+            },
+            "cold_outlet_state": {
+              "formulation": "evaluate",
+              "subblocks": {
+                "fluid": {
+                  "formulation": "constant_properties",
+                  "subblocks": {
+                    "water": {
+                      "formulation": "constant_properties"
+                    }
+                  }
+                }
+              }
+            },
+            "driving_force": {
+              "formulation": "smooth"
+            }
+          }
+        },
+        "cell_8": {
+          "formulation": "lumped",
+          "subblocks": {
+            "hot_inlet_state": {
+              "formulation": "evaluate",
+              "subblocks": {
+                "fluid": {
+                  "formulation": "constant_properties",
+                  "subblocks": {
+                    "water": {
+                      "formulation": "constant_properties"
+                    }
+                  }
+                }
+              }
+            },
+            "hot_outlet_state": {
+              "formulation": "evaluate",
+              "subblocks": {
+                "fluid": {
+                  "formulation": "constant_properties",
+                  "subblocks": {
+                    "water": {
+                      "formulation": "constant_properties"
+                    }
+                  }
+                }
+              }
+            },
+            "cold_inlet_state": {
+              "formulation": "evaluate",
+              "subblocks": {
+                "fluid": {
+                  "formulation": "constant_properties",
+                  "subblocks": {
+                    "water": {
+                      "formulation": "constant_properties"
+                    }
+                  }
+                }
+              }
+            },
+            "cold_outlet_state": {
+              "formulation": "evaluate",
+              "subblocks": {
+                "fluid": {
+                  "formulation": "constant_properties",
+                  "subblocks": {
+                    "water": {
+                      "formulation": "constant_properties"
+                    }
+                  }
+                }
+              }
+            },
+            "driving_force": {
+              "formulation": "smooth"
+            }
+          }
+        },
+        "cell_9": {
+          "formulation": "lumped",
+          "subblocks": {
+            "hot_inlet_state": {
+              "formulation": "evaluate",
+              "subblocks": {
+                "fluid": {
+                  "formulation": "constant_properties",
+                  "subblocks": {
+                    "water": {
+                      "formulation": "constant_properties"
+                    }
+                  }
+                }
+              }
+            },
+            "hot_outlet_state": {
+              "formulation": "evaluate",
+              "subblocks": {
+                "fluid": {
+                  "formulation": "constant_properties",
+                  "subblocks": {
+                    "water": {
+                      "formulation": "constant_properties"
+                    }
+                  }
+                }
+              }
+            },
+            "cold_inlet_state": {
+              "formulation": "evaluate",
+              "subblocks": {
+                "fluid": {
+                  "formulation": "constant_properties",
+                  "subblocks": {
+                    "water": {
+                      "formulation": "constant_properties"
+                    }
+                  }
+                }
+              }
+            },
+            "cold_outlet_state": {
+              "formulation": "evaluate",
+              "subblocks": {
+                "fluid": {
+                  "formulation": "constant_properties",
+                  "subblocks": {
+                    "water": {
+                      "formulation": "constant_properties"
+                    }
+                  }
+                }
+              }
+            },
+            "driving_force": {
+              "formulation": "smooth"
+            }
+          }
+        },
+        "cell_10": {
+          "formulation": "lumped",
+          "subblocks": {
+            "hot_inlet_state": {
+              "formulation": "evaluate",
+              "subblocks": {
+                "fluid": {
+                  "formulation": "constant_properties",
+                  "subblocks": {
+                    "water": {
+                      "formulation": "constant_properties"
+                    }
+                  }
+                }
+              }
+            },
+            "hot_outlet_state": {
+              "formulation": "evaluate",
+              "subblocks": {
+                "fluid": {
+                  "formulation": "constant_properties",
+                  "subblocks": {
+                    "water": {
+                      "formulation": "constant_properties"
+                    }
+                  }
+                }
+              }
+            },
+            "cold_inlet_state": {
+              "formulation": "evaluate",
+              "subblocks": {
+                "fluid": {
+                  "formulation": "constant_properties",
+                  "subblocks": {
+                    "water": {
+                      "formulation": "constant_properties"
+                    }
+                  }
+                }
+              }
+            },
+            "cold_outlet_state": {
+              "formulation": "evaluate",
+              "subblocks": {
+                "fluid": {
+                  "formulation": "constant_properties",
+                  "subblocks": {
+                    "water": {
+                      "formulation": "constant_properties"
+                    }
+                  }
+                }
+              }
+            },
+            "driving_force": {
+              "formulation": "smooth"
+            }
+          }
+        }
+      }
+    }
+  }
+}

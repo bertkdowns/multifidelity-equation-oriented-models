@@ -57,6 +57,57 @@ def test_countercurrent_exchanger_matches_effectiveness_and_equal_end_limit(cold
         assert value(force.structs.mean.temperature_difference[0]) == pytest.approx(value(force.structs.ends.hot[0]))
 
 
+@pytest.mark.parametrize('cold_flow', [1, 2])
+def test_discretized_exchanger_matches_effectiveness_with_countercurrent_cells(cold_flow, solver):
+    registry = BlockRegistry()
+    register_standard_providers(registry)
+    model = build_model('heat_exchanger_flowsheet', EXAMPLES / 'heat_exchanger_discretized.json', registry=registry)
+    exchanger = model.fs.root.formulation.blocks.heat_exchanger
+    b = exchanger.structs
+    cells = [getattr(exchanger.formulation.blocks, f'cell_{k}') for k in range(1, 11)]
+    cp, pressure, conductance = 4180, 200000, 500
+    h = lambda temperature: 104920.1198085 + cp*(temperature-298.15) + (pressure-101325)/997
+    for side, flow, temperature in [('hot', 1, 370), ('cold', cold_flow, 290)]:
+        inlet = getattr(b, side+'_inlet')
+        inlet.flow[0].fix(flow)
+        inlet.pressure[0].fix(pressure)
+        inlet.enthalpy[0].fix(h(temperature))
+    b.parameters.conductance.fix(conductance)
+    for k, cell in enumerate(cells):
+        # Linear guesses: hot falls along cells 1..10, cold rises along cells 10..1.
+        hot_in, hot_out = 370 - 4*k, 370 - 4*(k+1)
+        cold_out, cold_in = 330 - 4*k, 330 - 4*(k+1)
+        for side, flow, t_in, t_out in [('hot', 1, hot_in, hot_out), ('cold', cold_flow, cold_in, cold_out)]:
+            for end, temperature in [('inlet', t_in), ('outlet', t_out)]:
+                port = getattr(cell.structs, side+'_'+end)
+                port.flow[0].set_value(flow)
+                port.pressure[0].set_value(pressure)
+                port.enthalpy[0].set_value(h(temperature))
+                seed_affine_state(getattr(cell.formulation.blocks, side+'_'+end+'_state'),
+                                  pressure, h(temperature), flow=flow)
+        cell.structs.performance.heat_duty[0].set_value(3000)
+        force = cell.formulation.blocks.driving_force.structs
+        for var in (force.ends.hot, force.ends.cold, force.mean.temperature_difference):
+            var[0].set_value(40)
+    assert_units_consistent(model)
+    assert_optimal_termination(solver.solve(model))
+    ratio = 1/cold_flow
+    ntu = conductance/cp
+    effectiveness = ntu/(1+ntu) if ratio == 1 else (
+        (1-math.exp(-ntu*(1-ratio))) / (1-ratio*math.exp(-ntu*(1-ratio))))
+    duty = value(b.performance.heat_duty[0])
+    assert duty == pytest.approx(effectiveness*cp*80, rel=1e-6)
+    assert duty == pytest.approx(sum(value(c.structs.performance.heat_duty[0]) for c in cells))
+    assert duty == pytest.approx(value(b.hot_inlet.flow[0]) *
+                               (value(b.hot_inlet.enthalpy[0])-value(b.hot_outlet.enthalpy[0])))
+    assert duty == pytest.approx(value(b.cold_inlet.flow[0]) *
+                               (value(b.cold_outlet.enthalpy[0])-value(b.cold_inlet.enthalpy[0])))
+    hot = [value(c.structs.hot_outlet.enthalpy[0]) for c in cells]
+    cold = [value(c.structs.cold_outlet.enthalpy[0]) for c in cells]
+    assert hot == sorted(hot, reverse=True) and cold == sorted(cold, reverse=True)
+    assert value(cells[0].structs.performance.heat_duty[0]) > 0
+
+
 def test_tank_variable_density_changes_level_without_creating_mass(solver):
     from examples.dynamic_tank.run import make_tank, specify_tank, set_initial_guesses
 

@@ -17,6 +17,7 @@ EXAMPLE_MODELS = {
     "flash_flowsheet": "flash_flowsheet",
     "en12900_compressor_map": "en12900_compressor_map",
     "heat_exchanger_lumped": "heat_exchanger_flowsheet",
+    "heat_exchanger_discretized": "heat_exchanger_flowsheet",
     "heat_pump_aggregate": "heat_pump_flowsheet",
     "heat_pump_cycle": "heat_pump_flowsheet",
     "heat_pump_evaporator_flowsheet": "heat_pump_evaporator_flowsheet",

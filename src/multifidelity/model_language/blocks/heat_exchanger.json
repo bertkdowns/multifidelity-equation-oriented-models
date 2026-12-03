@@ -1,6 +1,6 @@
 {
   "id": "heat_exchanger",
-  "description": "Lumped counter-current exchanger with two configurable PH property packages, energy balances and smoothed LMTD; no pressure drop.",
+  "description": "Counter-current exchanger with two configurable PH property packages, energy balances and smoothed LMTD; no pressure drop. 'lumped' treats it as one volume; 'discretized' chains ten lumped cells, hot flowing cell_1 to cell_10 and cold cell_10 to cell_1, each with a tenth of the conductance.",
   "structs": {
     "hot_inlet": {
       "direction": "input",
@@ -286,6 +286,300 @@
         "cold_outlet_state": {
           "from": "cold_outlet",
           "to": "cold_outlet_state.state"
+        }
+      }
+    },
+    "discretized": {
+      "blocks": {
+        "cell_1": {
+          "block": "heat_exchanger",
+          "domain_bindings": {
+            "time": "time"
+          },
+          "block_arguments": {
+            "HotSideProperties": {
+              "block_argument": "HotSideProperties"
+            },
+            "ColdSideProperties": {
+              "block_argument": "ColdSideProperties"
+            }
+          }
+        },
+        "cell_2": {
+          "block": "heat_exchanger",
+          "domain_bindings": {
+            "time": "time"
+          },
+          "block_arguments": {
+            "HotSideProperties": {
+              "block_argument": "HotSideProperties"
+            },
+            "ColdSideProperties": {
+              "block_argument": "ColdSideProperties"
+            }
+          }
+        },
+        "cell_3": {
+          "block": "heat_exchanger",
+          "domain_bindings": {
+            "time": "time"
+          },
+          "block_arguments": {
+            "HotSideProperties": {
+              "block_argument": "HotSideProperties"
+            },
+            "ColdSideProperties": {
+              "block_argument": "ColdSideProperties"
+            }
+          }
+        },
+        "cell_4": {
+          "block": "heat_exchanger",
+          "domain_bindings": {
+            "time": "time"
+          },
+          "block_arguments": {
+            "HotSideProperties": {
+              "block_argument": "HotSideProperties"
+            },
+            "ColdSideProperties": {
+              "block_argument": "ColdSideProperties"
+            }
+          }
+        },
+        "cell_5": {
+          "block": "heat_exchanger",
+          "domain_bindings": {
+            "time": "time"
+          },
+          "block_arguments": {
+            "HotSideProperties": {
+              "block_argument": "HotSideProperties"
+            },
+            "ColdSideProperties": {
+              "block_argument": "ColdSideProperties"
+            }
+          }
+        },
+        "cell_6": {
+          "block": "heat_exchanger",
+          "domain_bindings": {
+            "time": "time"
+          },
+          "block_arguments": {
+            "HotSideProperties": {
+              "block_argument": "HotSideProperties"
+            },
+            "ColdSideProperties": {
+              "block_argument": "ColdSideProperties"
+            }
+          }
+        },
+        "cell_7": {
+          "block": "heat_exchanger",
+          "domain_bindings": {
+            "time": "time"
+          },
+          "block_arguments": {
+            "HotSideProperties": {
+              "block_argument": "HotSideProperties"
+            },
+            "ColdSideProperties": {
+              "block_argument": "ColdSideProperties"
+            }
+          }
+        },
+        "cell_8": {
+          "block": "heat_exchanger",
+          "domain_bindings": {
+            "time": "time"
+          },
+          "block_arguments": {
+            "HotSideProperties": {
+              "block_argument": "HotSideProperties"
+            },
+            "ColdSideProperties": {
+              "block_argument": "ColdSideProperties"
+            }
+          }
+        },
+        "cell_9": {
+          "block": "heat_exchanger",
+          "domain_bindings": {
+            "time": "time"
+          },
+          "block_arguments": {
+            "HotSideProperties": {
+              "block_argument": "HotSideProperties"
+            },
+            "ColdSideProperties": {
+              "block_argument": "ColdSideProperties"
+            }
+          }
+        },
+        "cell_10": {
+          "block": "heat_exchanger",
+          "domain_bindings": {
+            "time": "time"
+          },
+          "block_arguments": {
+            "HotSideProperties": {
+              "block_argument": "HotSideProperties"
+            },
+            "ColdSideProperties": {
+              "block_argument": "ColdSideProperties"
+            }
+          }
+        }
+      },
+      "constraints": {
+        "cell_1_conductance": {
+          "lhs": "cell_1.parameters.conductance",
+          "rhs": "parameters.conductance / 10",
+          "determines": "cell_1.parameters.conductance"
+        },
+        "cell_2_conductance": {
+          "lhs": "cell_2.parameters.conductance",
+          "rhs": "parameters.conductance / 10",
+          "determines": "cell_2.parameters.conductance"
+        },
+        "cell_3_conductance": {
+          "lhs": "cell_3.parameters.conductance",
+          "rhs": "parameters.conductance / 10",
+          "determines": "cell_3.parameters.conductance"
+        },
+        "cell_4_conductance": {
+          "lhs": "cell_4.parameters.conductance",
+          "rhs": "parameters.conductance / 10",
+          "determines": "cell_4.parameters.conductance"
+        },
+        "cell_5_conductance": {
+          "lhs": "cell_5.parameters.conductance",
+          "rhs": "parameters.conductance / 10",
+          "determines": "cell_5.parameters.conductance"
+        },
+        "cell_6_conductance": {
+          "lhs": "cell_6.parameters.conductance",
+          "rhs": "parameters.conductance / 10",
+          "determines": "cell_6.parameters.conductance"
+        },
+        "cell_7_conductance": {
+          "lhs": "cell_7.parameters.conductance",
+          "rhs": "parameters.conductance / 10",
+          "determines": "cell_7.parameters.conductance"
+        },
+        "cell_8_conductance": {
+          "lhs": "cell_8.parameters.conductance",
+          "rhs": "parameters.conductance / 10",
+          "determines": "cell_8.parameters.conductance"
+        },
+        "cell_9_conductance": {
+          "lhs": "cell_9.parameters.conductance",
+          "rhs": "parameters.conductance / 10",
+          "determines": "cell_9.parameters.conductance"
+        },
+        "cell_10_conductance": {
+          "lhs": "cell_10.parameters.conductance",
+          "rhs": "parameters.conductance / 10",
+          "determines": "cell_10.parameters.conductance"
+        },
+        "heat_duty": {
+          "for_each": {
+            "t": "time"
+          },
+          "lhs": "performance.heat_duty[t]",
+          "rhs": "cell_1.performance.heat_duty[t] + cell_2.performance.heat_duty[t] + cell_3.performance.heat_duty[t] + cell_4.performance.heat_duty[t] + cell_5.performance.heat_duty[t] + cell_6.performance.heat_duty[t] + cell_7.performance.heat_duty[t] + cell_8.performance.heat_duty[t] + cell_9.performance.heat_duty[t] + cell_10.performance.heat_duty[t]",
+          "determines": "performance.heat_duty[t]"
+        }
+      },
+      "connections": {
+        "hot_inlet": {
+          "from": "hot_inlet",
+          "to": "cell_1.hot_inlet"
+        },
+        "hot_1_2": {
+          "from": "cell_1.hot_outlet",
+          "to": "cell_2.hot_inlet"
+        },
+        "hot_2_3": {
+          "from": "cell_2.hot_outlet",
+          "to": "cell_3.hot_inlet"
+        },
+        "hot_3_4": {
+          "from": "cell_3.hot_outlet",
+          "to": "cell_4.hot_inlet"
+        },
+        "hot_4_5": {
+          "from": "cell_4.hot_outlet",
+          "to": "cell_5.hot_inlet"
+        },
+        "hot_5_6": {
+          "from": "cell_5.hot_outlet",
+          "to": "cell_6.hot_inlet"
+        },
+        "hot_6_7": {
+          "from": "cell_6.hot_outlet",
+          "to": "cell_7.hot_inlet"
+        },
+        "hot_7_8": {
+          "from": "cell_7.hot_outlet",
+          "to": "cell_8.hot_inlet"
+        },
+        "hot_8_9": {
+          "from": "cell_8.hot_outlet",
+          "to": "cell_9.hot_inlet"
+        },
+        "hot_9_10": {
+          "from": "cell_9.hot_outlet",
+          "to": "cell_10.hot_inlet"
+        },
+        "hot_outlet": {
+          "from": "cell_10.hot_outlet",
+          "to": "hot_outlet"
+        },
+        "cold_inlet": {
+          "from": "cold_inlet",
+          "to": "cell_10.cold_inlet"
+        },
+        "cold_10_9": {
+          "from": "cell_10.cold_outlet",
+          "to": "cell_9.cold_inlet"
+        },
+        "cold_9_8": {
+          "from": "cell_9.cold_outlet",
+          "to": "cell_8.cold_inlet"
+        },
+        "cold_8_7": {
+          "from": "cell_8.cold_outlet",
+          "to": "cell_7.cold_inlet"
+        },
+        "cold_7_6": {
+          "from": "cell_7.cold_outlet",
+          "to": "cell_6.cold_inlet"
+        },
+        "cold_6_5": {
+          "from": "cell_6.cold_outlet",
+          "to": "cell_5.cold_inlet"
+        },
+        "cold_5_4": {
+          "from": "cell_5.cold_outlet",
+          "to": "cell_4.cold_inlet"
+        },
+        "cold_4_3": {
+          "from": "cell_4.cold_outlet",
+          "to": "cell_3.cold_inlet"
+        },
+        "cold_3_2": {
+          "from": "cell_3.cold_outlet",
+          "to": "cell_2.cold_inlet"
+        },
+        "cold_2_1": {
+          "from": "cell_2.cold_outlet",
+          "to": "cell_1.cold_inlet"
+        },
+        "cold_outlet": {
+          "from": "cell_1.cold_outlet",
+          "to": "cold_outlet"
         }
       }
     }
