@@ -10,3 +10,4 @@ case_studies/*/results/
 .codex
 .codex-attachments
 .aws
+.claude/
