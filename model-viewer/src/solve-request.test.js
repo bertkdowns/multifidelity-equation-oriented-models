@@ -21,5 +21,4 @@ test('a request omits parameters unless they are reused', () => {
 test('responses are described by outcome and failed stage', () => {
   assert.deepEqual(describeResponse({ ok: true, termination_condition: 'optimal' }), { ok: true, text: 'Solved · optimal' });
   assert.match(describeResponse({ ok: false, stage: 'parameters', error: 'ValueError: got 2.' }).text, /^Applying parameters failed\. ValueError: got 2\.$/);
-  assert.match(describeResponse({ ok: false, stage: 'build', error: "provider 'standard.helmholtz_ph': No module named 'ahuora_property_packages'" }).text, /cannot run in the browser/);
 });

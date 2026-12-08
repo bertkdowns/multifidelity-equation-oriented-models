@@ -15,8 +15,6 @@ export function solveRequest({ root, model_document, resources, parameters }) {
 export function describeResponse(response) {
   if (response.ok) return { ok: true, text: `Solved · ${response.termination_condition}` };
   const error = response.error ?? 'The solve did not finish.';
-  if (/ahuora_property_packages|helmholtz/i.test(error))
-    return { ok: false, text: 'This model uses Helmholtz property blocks, which need native code that cannot run in the browser. Choose constant-property formulations or solve it from Python.' };
   const stage = { load: 'Loading the case', build: 'Building the model', parameters: 'Applying parameters', initialize: 'Initialising', solve: 'Solving', export: 'Exporting results', done: 'Solving' }[response.stage] ?? 'Solving';
   return { ok: false, text: `${stage} failed. ${error}` };
 }

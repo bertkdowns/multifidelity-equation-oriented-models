@@ -284,10 +284,12 @@ Limits:
 
 - Steady models only. Dynamic cases need a time grid and case-specific
   seeding that the generic driver does not do.
-- No Helmholtz property blocks. They call compiled external functions through
-  `ahuora_property_packages`, which cannot load in WebAssembly, so the steam
-  generating heat pump and ice maker examples fail at the build stage with a
-  message saying so. `examples/parameters/workspace.json` (the valve) solves.
+- Helmholtz property blocks work through a WebAssembly build of IDAES's
+  external functions (see below). `examples/ice_maker/workspace.json` solves
+  and matches its saved IPOPT results. The steam generating heat pump
+  workspaces build and iterate but do not converge with this generic recipe;
+  they do not converge with it under native IPOPT either, because those cases
+  rely on the staged scripts in their example folder.
 - No custom Python providers beyond the bundled standard ones.
 - `src/solve/versions.js` pins Pyodide, Pyomo, IDAES and pyomo-pounce.
   `public/wheels/` holds the POUNCE wheel from the POUNCE repository
@@ -295,3 +297,24 @@ Limits:
   one Pyodide release. Change them together.
 - Pyodide runs Python 3.13, so the `multifidelity` package must stay
   importable there even though the project targets 3.14.
+
+#### Helmholtz in WebAssembly
+
+IDAES evaluates Helmholtz properties in a compiled library of AMPL external
+functions, `general_helmholtz_external.so`. `public/wasm/` holds that library
+built as an emscripten side module, so Pyodide can load it: IDAES through
+`ctypes`, and POUNCE through `AMPLFUNC`, the same way Ipopt does natively.
+`ahuora_property_packages` itself is pure Python and is installed from the
+`ahuora-compounds` wheel that `uv.lock` pins.
+
+Rebuild it with Docker:
+
+```bash
+wasm/build-helmholtz.sh
+```
+
+The script compiles the AMPL solver library and the `general_helmholtz` sources
+from idaes-ext 3.4.2 (the binary release idaes-pse 2.8.0 expects) with
+emscripten 4.0.9, the version Pyodide 0.28.3 was built with. The equation of
+state data files come from the idaes-pse wheel. The library combines IDAES,
+AMPL solver library and Boost code, each under its own permissive licence.

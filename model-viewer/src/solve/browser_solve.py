@@ -7,9 +7,34 @@ says which stage failed and why.
 """
 
 import json
+import os
 import traceback
 
 SOLVER_NAME = "pounce (wasm)"
+# IDAES's Helmholtz external functions, compiled to a WebAssembly side module
+# by model-viewer/wasm/build-helmholtz.sh. The worker writes it here.
+HELMHOLTZ_LIBRARY = "/home/pyodide/.idaes/bin/general_helmholtz_external.so"
+
+
+def enable_helmholtz():
+    """Point IDAES and POUNCE at the WebAssembly Helmholtz library.
+
+    IDAES looks the library up by name, and Pyomo's `find_library` knows no
+    shared-library extension for emscripten, so the lookup fails even though
+    the file loads. POUNCE finds it through AMPLFUNC, as Ipopt does; the
+    in-process pyomo-pounce path does not set that variable itself.
+    """
+    if not os.path.exists(HELMHOLTZ_LIBRARY):
+        return False
+    import ctypes
+
+    from idaes.models.properties.general_helmholtz import helmholtz_functions
+
+    if helmholtz_functions._flib is None:
+        ctypes.CDLL(HELMHOLTZ_LIBRARY)
+        helmholtz_functions._flib = HELMHOLTZ_LIBRARY
+    os.environ["AMPLFUNC"] = HELMHOLTZ_LIBRARY
+    return True
 
 
 class PounceSolver:
@@ -61,6 +86,7 @@ def solve_case(request_text):
             register_standard_providers, select_parameters,
         )
 
+        enable_helmholtz()
         request = json.loads(request_text)
         document = ModelDocument.model_validate(request["model_document"])
         resources = ResourceDocument.model_validate(request.get("resources") or [])

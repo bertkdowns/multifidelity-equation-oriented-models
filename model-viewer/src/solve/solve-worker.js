@@ -2,7 +2,7 @@
 // solve never blocks the page. Nothing leaves the tab: the downloads are the
 // runtime arriving, not the model being sent anywhere.
 import driver from './browser_solve.py?raw';
-import { POUNCE_WHEEL, PYODIDE_VERSION, PYPI_PACKAGES, PYODIDE_PACKAGES } from './versions.js';
+import { POUNCE_WHEEL, PYODIDE_VERSION, PYPI_PACKAGES, PYODIDE_PACKAGES, HELMHOLTZ_LIBRARY, HELMHOLTZ_PATH } from './versions.js';
 
 const sources = import.meta.glob('../../../src/multifidelity/**/*.{py,json}', { query: '?raw', import: 'default', eager: true });
 const PYODIDE_URL = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`;
@@ -22,6 +22,12 @@ async function start() {
   // the declared ones (matplotlib, sympy, click) are not needed to solve.
   await pyodide.runPythonAsync('import micropip\nawait micropip.install(WHEELS, deps=False)');
   post({ type: 'status', text: 'Loading the model language…' });
+  // Without the library, models with Helmholtz property blocks fail at the build stage; the rest still solve.
+  const helmholtz = await fetch(new URL(`${import.meta.env.BASE_URL}wasm/${HELMHOLTZ_LIBRARY}`, self.location.href));
+  if (helmholtz.ok) {
+    pyodide.FS.mkdirTree(HELMHOLTZ_PATH.slice(0, HELMHOLTZ_PATH.lastIndexOf('/')));
+    pyodide.FS.writeFile(HELMHOLTZ_PATH, new Uint8Array(await helmholtz.arrayBuffer()));
+  }
   for (const [path, text] of Object.entries(sources)) {
     const target = `/app/${path.slice(path.indexOf('multifidelity/'))}`;
     pyodide.FS.mkdirTree(target.slice(0, target.lastIndexOf('/')));
