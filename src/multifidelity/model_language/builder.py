@@ -253,7 +253,7 @@ def build_model(block_id, model_document, *, registry=None, domain_values=None,
             if index_values is None and alias == "units" and rest.isidentifier() and not rest.startswith("_"):
                 try:
                     unit = getattr(units, rest)
-                except AttributeError, ValueError:
+                except (AttributeError, ValueError):
                     unit = None
                 if isinstance(unit, NumericValue):
                     return unit

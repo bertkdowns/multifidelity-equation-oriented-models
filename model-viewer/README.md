@@ -1,6 +1,6 @@
 # Model explorer
 
-Separate, read-only React Flow app for the JSON model language. From this directory:
+Separate React Flow app for the JSON model language. It is read-only apart from [solving in the browser](#solve-in-browser). From this directory:
 
 ```bash
 npm install
@@ -261,3 +261,37 @@ imports or executes connector code.
 Settings persist per root block and can be downloaded or included in a workspace's
 optional `feeds` field. Opening a workspace restores its feed document, or clears
 it when `feeds` is absent. Output channels and frontend execution are not included.
+
+### Solve in browser
+
+**Solve in browser** (under the workspace buttons) builds the selected root
+model with the loaded resources, solves it and loads the values as results.
+Everything runs in a web worker in the tab: [Pyodide](https://pyodide.org)
+runs CPython with Pyomo, IDAES and this repository's `multifidelity` package,
+and [POUNCE](https://github.com/jkitchin/pounce), a Rust port of Ipopt compiled
+to WebAssembly, is the solver. The first run downloads about 40 MB of runtime
+from jsDelivr and PyPI, which the browser then caches. The model is not uploaded.
+
+The solve follows `src/solve/browser_solve.py`: build a steady model, apply
+parameters, check for zero degrees of freedom, run `initialize_model`, solve
+the whole model, then export a workspace. Parameters saved with the loaded
+results are reused when they belong to the current model selection; untick
+**Reuse parameters from loaded results** to select them from the resources
+in trust order instead. An unconverged solve still loads its values, marked
+as failed.
+
+Limits:
+
+- Steady models only. Dynamic cases need a time grid and case-specific
+  seeding that the generic driver does not do.
+- No Helmholtz property blocks. They call compiled external functions through
+  `ahuora_property_packages`, which cannot load in WebAssembly, so the steam
+  generating heat pump and ice maker examples fail at the build stage with a
+  message saying so. `examples/parameters/workspace.json` (the valve) solves.
+- No custom Python providers beyond the bundled standard ones.
+- `src/solve/versions.js` pins Pyodide, Pyomo, IDAES and pyomo-pounce.
+  `public/wheels/` holds the POUNCE wheel from the POUNCE repository
+  (`crates/pounce-wasm/web-python/wheels`, EPL-2.0), which is built for that
+  one Pyodide release. Change them together.
+- Pyodide runs Python 3.13, so the `multifidelity` package must stay
+  importable there even though the project targets 3.14.

@@ -15,7 +15,7 @@ capabilities; documents on the right configure a particular case.
 
 ## Explore the block registry
 
-The [model viewer](model-viewer/README.md) browses the JSON definitions in `src/multifidelity/model_language/blocks`. It shows model structures and formulations without constructing or solving a model.
+The [model viewer](model-viewer/README.md) browses the JSON definitions in `src/multifidelity/model_language/blocks`. It shows model structures and formulations, and can [solve steady cases in the browser](model-viewer/README.md#solve-in-browser).
 
 ## Examples
 

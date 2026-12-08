@@ -13,6 +13,7 @@ import ModelPanel from './ModelPanel.jsx';
 import ResourcesPanel from './ResourcesPanel.jsx';
 import FeedsPanel from './FeedsPanel.jsx';
 import WorkspaceControls from './WorkspaceControls.jsx';
+import SolvePanel from './SolvePanel.jsx';
 import TimeSeriesChart from './TimeSeriesChart.jsx';
 import { timeDomainsByOccurrence, timeDimensionForVariable } from './time-series.js';
 import ResultsPanel, {ResultValues} from './ResultsPanel.jsx';
@@ -219,6 +220,10 @@ function App() {
     setTrail([{ definition: registry[root], bindings: {}, alias: root }]);
     setChoices({}); setSelection(null); setMode('diagram');
   }
+  function loadSolved(workspace) {
+    setResultFiles(previous => ({ ...previous, [workspace.results.block_id]: { name: 'Solved in browser · results', catalog: workspace.results } }));
+    setSelection(null);
+  }
   function loadResults(file) {
     setResultFiles(previous=>({...previous,[file.catalog.block_id]:file}));
     if (file.catalog.block_id!==rootId) openRoot(file.catalog.block_id);
@@ -264,6 +269,7 @@ function App() {
       <details className={`sidebar-controls ${focusSelection ? 'collapsed-controls' : 'expanded-controls'}`} open={!focusSelection}>
         <summary>Model controls &amp; help</summary>
       <WorkspaceControls root={rootId} model_document={model_document} resources={resourcesFile?.records} results={resultFile?.catalog} feeds={feedFile?.feeds} registry={registry} onOpen={openWorkspace}/>
+      <SolvePanel root={rootId} model_document={model_document} resources={resourcesFile?.records} results={resultFile?.catalog} problems={model_documentAnalysis.errors} onSolved={loadSolved}/>
       <label>Block registry<select value={trail[0].definition.id} onChange={event => openRoot(event.target.value)}>{Object.keys(registry).sort().map(id => <option key={id}>{id}</option>)}</select></label>
       <button className="model_document-open" onClick={() => setMode('resources')}>Choose resources</button>
       {resourcesFile && <p className="resources-file-status">{resourcesFile.name} · {resourcesFile.records.length} records</p>}
